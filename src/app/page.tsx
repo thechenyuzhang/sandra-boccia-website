@@ -96,8 +96,8 @@ export default function Home() {
               </h1>
               <div className="w-24 h-px bg-accent mx-auto lg:mx-0 mb-8"></div>
               <p className="text-lg sm:text-xl text-secondary max-w-2xl mx-auto lg:mx-0 mb-12">
-                Based in Cambridge, Massachusetts, I connect people, capital,
-                and knowledge to turn ideas into action and scale global impact.
+                I connect people, capital, and knowledge to turn ideas into
+                action and scale global impact.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
                 <button
