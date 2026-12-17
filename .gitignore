@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local development files
+node_modules/
+.eslintcache
+.next/
+.env
+.env.*
+!.env.example
+!.env.sample

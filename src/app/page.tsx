@@ -1,39 +1,54 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
+
+const sections = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "now", label: "Now" },
+  { id: "projects", label: "Projects" },
+  { id: "speaking", label: "Speaking" },
+  { id: "awards", label: "Awards" },
+  { id: "contact", label: "Work With Me" },
+];
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState("home");
 
   const scrollToSection = (sectionId: string) => {
-    setActiveSection(sectionId);
     const element = document.getElementById(sectionId);
     if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
+      setActiveSection(sectionId);
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      element.scrollIntoView({ behavior: reduceMotion ? "instant" : "smooth" });
     }
   };
 
   return (
     <div className="min-h-screen bg-background">
       {/* Navigation */}
-      <nav className="fixed top-0 w-full bg-background/80 backdrop-blur-md border-b border-border z-50">
+      <nav aria-label="Site sections" className="fixed top-0 w-full bg-background/80 backdrop-blur-md border-b border-border z-50">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="font-serif text-xl font-semibold text-foreground">
               Sandra Boccia
             </div>
+            <select
+              aria-label="Go to section"
+              value={activeSection}
+              className="max-w-[45%] bg-background p-2 md:hidden"
+              onChange={(event) => scrollToSection(event.target.value)}
+            >
+              {sections.map(({ id, label }) => (
+                <option key={id} value={id}>{label}</option>
+              ))}
+            </select>
             <div className="hidden md:flex space-x-8">
-              {[
-                { id: "home", label: "Home" },
-                { id: "about", label: "About" },
-                { id: "now", label: "Now" },
-                { id: "projects", label: "Projects" },
-                { id: "speaking", label: "Speaking" },
-                { id: "awards", label: "Awards" },
-                { id: "contact", label: "Work With Me" },
-              ].map((item) => (
+              {sections.map((item) => (
                 <button
                   key={item.id}
+                  aria-current={activeSection === item.id ? "location" : undefined}
                   onClick={() => scrollToSection(item.id)}
                   className={`text-sm font-medium transition-colors hover:text-accent ${
                     activeSection === item.id ? "text-accent" : "text-secondary"
@@ -55,7 +70,10 @@ export default function Home() {
             <div className="lg:w-1/3 flex justify-center">
               <div className="relative">
                 <div className="w-64 h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden border-4 border-accent/20 shadow-2xl">
-                  <img
+                  <Image
+                    width={320}
+                    height={320}
+                    priority
                     src="/images/sandra-profile-photo.jpg"
                     alt="Sandra Boccia - Strategist, speaker, and storyteller"
                     className="w-full h-full object-cover"
@@ -119,7 +137,7 @@ export default function Home() {
       </section>
 
       {/* About Section */}
-      <section id="about" className="py-16 px-4 sm:px-6 lg:px-8 bg-muted/30">
+      <section id="about" className="scroll-mt-16 py-16 px-4 sm:px-6 lg:px-8 bg-muted/30">
         <div className="max-w-4xl mx-auto">
           <h2 className="font-serif text-3xl sm:text-4xl font-bold text-foreground mb-12 text-center">
             About
@@ -162,7 +180,7 @@ export default function Home() {
             technology and humanity.
           </p>
           <a
-            href="https://sandraboccia.substack.com/publish/home"
+            href="https://sandraboccia.substack.com/"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-accent text-white px-6 py-3 rounded-lg font-medium hover:bg-accent/90 transition-colors"
@@ -186,7 +204,7 @@ export default function Home() {
       </section>
 
       {/* What I'm Doing Now Section */}
-      <section id="now" className="py-16 px-4 sm:px-6 lg:px-8 bg-muted/30">
+      <section id="now" className="scroll-mt-16 py-16 px-4 sm:px-6 lg:px-8 bg-muted/30">
         <div className="max-w-4xl mx-auto">
           <h2 className="font-serif text-3xl sm:text-4xl font-bold text-foreground mb-12 text-center">
             What I&apos;m Doing Now
@@ -230,7 +248,7 @@ export default function Home() {
       </section>
 
       {/* Projects Section */}
-      <section id="projects" className="py-16 px-4 sm:px-6 lg:px-8">
+      <section id="projects" className="scroll-mt-16 py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
           <h2 className="font-serif text-3xl sm:text-4xl font-bold text-foreground mb-12 text-center">
             Projects & Initiatives
@@ -302,7 +320,7 @@ export default function Home() {
       </section>
 
       {/* Speaking Section */}
-      <section id="speaking" className="py-16 px-4 sm:px-6 lg:px-8 bg-muted/30">
+      <section id="speaking" className="scroll-mt-16 py-16 px-4 sm:px-6 lg:px-8 bg-muted/30">
         <div className="max-w-4xl mx-auto">
           <h2 className="font-serif text-3xl sm:text-4xl font-bold text-foreground mb-8 text-center">
             Speaking & Moderation
@@ -336,7 +354,7 @@ export default function Home() {
       </section>
 
       {/* Awards Section */}
-      <section id="awards" className="py-16 px-4 sm:px-6 lg:px-8">
+      <section id="awards" className="scroll-mt-16 py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
           <h2 className="font-serif text-3xl sm:text-4xl font-bold text-foreground mb-12 text-center">
             Awards & Recognition
@@ -388,7 +406,7 @@ export default function Home() {
       </section>
 
       {/* Work With Me Section */}
-      <section id="contact" className="py-16 px-4 sm:px-6 lg:px-8">
+      <section id="contact" className="scroll-mt-16 py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
           <h2 className="font-serif text-3xl sm:text-4xl font-bold text-foreground mb-12 text-center">
             Work With Me
@@ -468,7 +486,7 @@ export default function Home() {
             </a>
 
             <a
-              href="https://sandraboccia.substack.com/publish/home"
+              href="https://sandraboccia.substack.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="group flex items-center gap-3 p-4 rounded-xl border border-border bg-background hover:bg-muted/50 transition-all duration-300 hover:border-accent/30 hover:shadow-md"
